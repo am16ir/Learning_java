@@ -1,15 +1,38 @@
 # Learning_java
 
-Building projects by Java.
+A small Java learning workspace that currently includes a **console-based Bank System** mini project. The goal of this repository is to practice core Java concepts (OOP, collections, and basic I/O) by building simple projects.
 
-## About
-This repository is a personal learning/workspace for Java projects and experiments.
+Repository: https://github.com/am16ir/Learning_java
+
+## Project: Bank System (CLI)
+A menu-driven terminal application that simulates basic banking operations.
+
+### Features
+- **Create accounts**
+  - Supports **Saving** and **Credit** account types.
+- **Deposit** to an account
+- **Withdraw** from an account
+  - Rules depend on account type.
+- **Transfer** between accounts
+  - Includes a **1% transfer fee** charged to the sender.
+- **Print all accounts**
+  - Shows account number, holder name, and current balance.
+- **Transaction history** per account
+  - Records **DEPOSIT**, **WITHDRAW**, and **TRANSFER** with timestamps.
+
+### Account types & rules
+- **SavingAccount**
+  - Withdrawal is limited (cannot withdraw more than **10% of the current balance** per withdrawal as implemented).
+  - Has a monthly fee calculation method (not currently triggered by the CLI menu).
+- **CreditAccount**
+  - Allows negative balance up to a limit (cannot go below **-2000**).
+  - Has a monthly fee calculation method (not currently triggered by the CLI menu).
 
 ## Getting started
 
 ### Prerequisites
 - Java JDK (recommended: latest LTS)
-- (Optional) An IDE such as IntelliJ IDEA or Eclipse
+- (Optional) IDE: IntelliJ IDEA / Eclipse
 
 ### Clone
 ```bash
@@ -17,33 +40,15 @@ git clone https://github.com/am16ir/Learning_java.git
 cd Learning_java
 ```
 
-### Build / Run
-Because this repository may contain multiple small projects, build and run steps can vary by folder.
+### Build and run
+```bash
+javac Main.java
+java Main
+```
 
-Typical options:
-
-- **Plain Java** (single file or simple project):
-  ```bash
-  javac Main.java
-  java Main
-  ```
-
-- **Maven** (if a `pom.xml` exists in a project folder):
-  ```bash
-  mvn test
-  mvn package
-  mvn exec:java
-  ```
-
-- **Gradle** (if a `build.gradle`/`build.gradle.kts` exists):
-  ```bash
-  ./gradlew test
-  ./gradlew run
-  ```
-
-## Repository structure
-- Each folder typically represents a separate exercise or mini project.
-- Look for `README` files inside subfolders for project-specific instructions.
+## Notes
+- This repository may grow to include multiple small projects over time.
+- If you add folders/projects later, consider including a short README inside each folder with project-specific instructions.
 
 ## License
-No license has been specified yet. If you plan to reuse this code, please contact the repository owner.
+No license has been specified yet.
